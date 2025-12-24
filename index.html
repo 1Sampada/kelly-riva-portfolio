@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Kelly Riva | Creative Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Righteous&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cream': '#f8f6f2',
+                        'navy': '#0f172a',
+                        'navy-light': '#1e293b',
+                        'pop-pink': '#ec4899',
+                        'pop-purple': '#8b5cf6',
+                        'accent-cyan': '#06b6d4',
+                    },
+                    fontFamily: {
+                        'display': ['Righteous', 'sans-serif'],
+                        'body': ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                            "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" }
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f8f6f2; -webkit-tap-highlight-color: transparent; }
+        
+        /* Hide cursor on touch devices (Tablets/Phones), show on Mouse devices */
+        @media (pointer: fine) {
+            body { cursor: none; }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8f6f2; }
+        ::-webkit-scrollbar-thumb { background: #0f172a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ec4899; }
+
+        /* Custom Cursor Styling - Desktop Only */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 9999; pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: #ec4899; }
+        .cursor-outline {
+            width: 40px; height: 40px; border: 2px solid rgba(15, 23, 42, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        body.hovering .cursor-outline {
+            width: 70px; height: 70px; background-color: rgba(236, 72, 153, 0.1);
+            border-color: #ec4899; backdrop-filter: blur(2px);
+        }
+
+        /* Texture */
+        .grain-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 90; opacity: 0.4;
+        }
+
+        /* Background Grid Pattern for Hero */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glass Effects */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .glass-nav-top {
+            background: rgba(248, 246, 242, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        /* Mobile Bottom Nav Glass */
+        .glass-nav-bottom {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Typography & Utilities */
+        .text-stroke-white { -webkit-text-stroke: 1px rgba(255,255,255,0.8); color: transparent; }
+        .nav-link.active { color: #ec4899; }
+        
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(to right, #ec4899, #8b5cf6);
+            z-index: 100; width: 0%; transition: width 0.1s;
+        }
+
+        /* iPhone Safe Areas */
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .pt-safe { padding-top: env(safe-area-inset-top); }
+
+        /* Mobile Tab Active State */
+        .mobile-tab.active i { color: #ec4899; transform: translateY(-4px); }
+        .mobile-tab.active span { color: #ec4899; font-weight: 600; }
+        .mobile-tab i { transition: transform 0.2s ease; }
+    </style>
+</head>
+<body class="font-body text-navy overflow-x-hidden relative selection:bg-pop-pink selection:text-white pb-24 md:pb-0">
+
+    <div class="cursor-dot hidden lg:block"></div>
+    <div class="cursor-outline hidden lg:block"></div>
+    
+    <div class="grain-overlay"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute w-48 h-48 md:w-96 md:h-96 bg-pop-pink/20 rounded-full top-0 left-0 blur-3xl mix-blend-multiply animate-blob"></div>
+        <div class="absolute w-48 h-48 md:w-96 md:h-96 bg-pop-purple/20 rounded-full top-40 right-0 blur-3xl mix-blend-multiply animate-blob animation-delay-2000"></div>
+        <div class="absolute w-40 h-40 md:w-80 md:h-80 bg-accent-cyan/20 rounded-full bottom-0 left-20 blur-3xl mix-blend-multiply animate-blob animation-delay-4000"></div>
+    </div>
+
+    <nav class="glass-nav-top fixed w-full z-50 top-0 transition-all duration-300 hidden md:block">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="hover-trigger font-display text-2xl text-navy tracking-wider relative group">
+                KR<span class="text-pop-pink text-3xl">.</span>
+            </a>
+            <div class="flex gap-8 text-sm font-bold uppercase tracking-widest text-navy/80 items-center">
+                <a href="#about" class="nav-link hover-trigger hover:text-pop-pink transition-colors py-2">About</a>
+                <a href="#services" class="nav-link hover-trigger hover:text-pop-pink transition-colors py-2">Services</a>
+                <a href="#projects" class="nav-link hover-trigger hover:text-pop-pink transition-colors py-2">Work</a>
+                <a href="#contact" class="hover-trigger px-6 py-3 bg-navy text-white rounded-full hover:bg-pop-pink transition-colors shadow-lg hover:shadow-pop-pink/50">Let's Talk</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="fixed top-0 w-full z-40 bg-white/50 backdrop-blur-sm md:hidden pt-safe border-b border-gray-100/50">
+        <div class="px-6 py-4 flex justify-center">
+            <a href="#" class="font-display text-2xl text-navy tracking-wider">
+                KR<span class="text-pop-pink text-3xl">.</span>
+            </a>
+        </div>
+    </div>
+
+    <nav class="glass-nav-bottom fixed bottom-0 w-full z-50 md:hidden pb-safe">
+        <div class="flex justify-around items-center h-16 px-2">
+            <a href="#home" class="mobile-tab flex flex-col items-center justify-center w-full h-full text-navy/60 active:scale-95 transition-all">
+                <i class="fa-solid fa-house text-xl mb-1"></i>
+                <span class="text-[10px] font-medium tracking-wide">Home</span>
+            </a>
+            <a href="#about" class="mobile-tab flex flex-col items-center justify-center w-full h-full text-navy/60 active:scale-95 transition-all">
+                <i class="fa-solid fa-user text-xl mb-1"></i>
+                <span class="text-[10px] font-medium tracking-wide">About</span>
+            </a>
+            <a href="#services" class="mobile-tab flex flex-col items-center justify-center w-full h-full text-navy/60 active:scale-95 transition-all">
+                <i class="fa-solid fa-wand-magic-sparkles text-xl mb-1"></i>
+                <span class="text-[10px] font-medium tracking-wide">Services</span>
+            </a>
+            <a href="#projects" class="mobile-tab flex flex-col items-center justify-center w-full h-full text-navy/60 active:scale-95 transition-all">
+                <i class="fa-solid fa-briefcase text-xl mb-1"></i>
+                <span class="text-[10px] font-medium tracking-wide">Work</span>
+            </a>
+            <a href="#contact" class="mobile-tab flex flex-col items-center justify-center w-full h-full text-navy/60 active:scale-95 transition-all">
+                <i class="fa-solid fa-paper-plane text-xl mb-1"></i>
+                <span class="text-[10px] font-medium tracking-wide">Talk</span>
+            </a>
+        </div>
+    </nav>
+
+    <header id="home" class="relative bg-grid container mx-auto px-6 pt-28 md:pt-32 lg:pt-0 pb-12 lg:pb-0 min-h-[auto] md:min-h-[90vh] lg:min-h-screen flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-20 overflow-hidden">
+        
+        <div class="absolute top-1/4 left-10 w-4 h-4 bg-pop-pink rounded-full animate-float opacity-60 hidden lg:block"></div>
+        <div class="absolute bottom-1/3 right-10 w-6 h-6 border-2 border-accent-cyan rounded-full animate-float animation-delay-2000 opacity-60 hidden lg:block"></div>
+        <div class="absolute top-1/3 right-1/4 text-navy/10 text-6xl font-display animate-pulse select-none -z-10 hidden lg:block">UI/UX</div>
+
+        <div class="flex-1 text-center lg:text-left relative z-10 order-2 lg:order-1" data-aos="fade-right">
+            <div class="inline-flex items-center gap-2 bg-white/80 border border-white px-3 py-1.5 rounded-full mb-6 shadow-sm backdrop-blur-sm hover:scale-105 transition-transform cursor-default">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-navy/70">Open for Work</span>
+            </div>
+
+            <h1 class="font-display text-[3.5rem] leading-[0.95] md:text-[5rem] lg:text-[6.5rem] xl:text-[7.5rem] tracking-tighter text-navy drop-shadow-sm select-none">
+                <span class="block hover-trigger">Creative</span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-pop-pink to-pop-purple h-[1.2em]">
+                    <span id="typewriter" class="typing-cursor">Designer</span>
+                </span>
+            </h1>
+
+            <p class="mt-4 md:mt-6 text-gray-600 text-base md:text-xl max-w-lg mx-auto lg:mx-0 leading-relaxed px-4 lg:px-0">
+                Hi, I'm <span class="font-bold text-navy border-b-2 border-pop-pink">Kelly Riva</span>. I craft immersive digital experiences that blend aesthetic beauty with functional precision.
+            </p>
+            
+            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start px-4 lg:px-0">
+                <a href="#projects" class="hover-trigger px-8 py-4 bg-navy text-white font-display uppercase tracking-widest rounded-full shadow-xl shadow-navy/20 active:scale-95 hover:bg-pop-pink transition-all duration-300 flex items-center justify-center gap-2 text-sm md:text-base">
+                    View Portfolio <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#" class="hover-trigger px-8 py-4 bg-white border border-gray-200 text-navy font-display uppercase tracking-widest rounded-full hover:bg-gray-50 active:scale-95 transition-all flex items-center justify-center gap-2 group text-sm md:text-base">
+                    <i class="fa-solid fa-download group-hover:animate-bounce"></i> CV
+                </a>
+            </div>
+            
+            <div class="mt-8 lg:mt-10 flex gap-8 justify-center lg:justify-start text-2xl text-navy/50">
+                <a href="#" class="hover-trigger p-2 hover:text-pop-pink hover:-translate-y-1 transition-all"><i class="fa-brands fa-behance"></i></a>
+                <a href="#" class="hover-trigger p-2 hover:text-pop-pink hover:-translate-y-1 transition-all"><i class="fa-brands fa-dribbble"></i></a>
+                <a href="#" class="hover-trigger p-2 hover:text-pop-pink hover:-translate-y-1 transition-all"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+
+        <div class="flex-1 relative flex justify-center order-1 lg:order-2 mt-8 lg:mt-0" data-aos="fade-left">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[32rem] lg:h-[32rem] group">
+                <div class="absolute -right-10 -top-10 w-24 h-24 bg-accent-cyan/20 rounded-full blur-xl animate-pulse hidden md:block"></div>
+                
+                <div class="absolute inset-0 border-2 border-dashed border-pop-pink rounded-full animate-spin-slow opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute inset-3 md:inset-4 rounded-full overflow-hidden border-[4px] md:border-[6px] border-white shadow-2xl animate-float bg-white z-10 hover-trigger" data-tilt>
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kelly Riva" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                </div>
+                
+                <div class="absolute -bottom-2 -left-2 md:bottom-10 md:-left-8 bg-white/90 backdrop-blur-md p-3 md:p-4 rounded-2xl shadow-xl animate-bounce flex items-center gap-3 z-20 hover-trigger">
+                    <div class="bg-blue-100 p-2 md:p-3 rounded-full text-blue-600"><i class="fa-solid fa-star text-base md:text-xl"></i></div>
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase">Projects Done</p>
+                        <p class="font-bold text-navy text-sm md:text-lg">120+ Delivered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 opacity-50 animate-bounce-slow">
+            <span class="text-xs font-bold uppercase tracking-widest text-navy">Scroll</span>
+            <div class="w-[1px] h-12 bg-navy"></div>
+        </div>
+    </header>
+
+    <div class="bg-navy text-white py-6 md:py-8 overflow-hidden transform -skew-y-2 origin-left shadow-2xl border-y-4 border-pop-pink relative z-20">
+        <div class="marquee-container flex gap-10 items-center">
+            <div class="animate-[marquee_20s_linear_infinite] whitespace-nowrap flex gap-10 md:gap-16 text-lg md:text-2xl font-display uppercase tracking-widest opacity-90">
+                <span><i class="fa-brands fa-figma text-pop-pink"></i> Figma</span>
+                <span><i class="fa-brands fa-react text-cyan-400"></i> React</span>
+                <span><i class="fa-solid fa-pen-nib text-yellow-400"></i> Branding</span>
+                <span><i class="fa-solid fa-video text-purple-400"></i> Motion</span>
+                <span><i class="fa-solid fa-code text-green-400"></i> Development</span>
+                <span><i class="fa-brands fa-figma text-pop-pink"></i> Figma</span>
+                <span><i class="fa-brands fa-react text-cyan-400"></i> React</span>
+                <span><i class="fa-solid fa-pen-nib text-yellow-400"></i> Branding</span>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="container mx-auto px-6 py-20 lg:py-32 scroll-mt-24">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="lg:col-span-7 glass-card p-6 md:p-12 rounded-[2rem]" data-aos="fade-up">
+                <span class="text-pop-pink font-bold uppercase tracking-widest text-xs md:text-sm mb-4 block">Who I Am</span>
+                <h2 class="font-display text-3xl md:text-5xl text-navy mb-4 md:mb-6">Designing with <span class="text-pop-pink">Purpose</span> & Passion.</h2>
+                <p class="text-gray-600 leading-relaxed text-base md:text-lg mb-6">
+                    I’m a multidisciplinary designer who bridges the gap between functional UI and storytelling. My journey started in traditional art, but I quickly fell in love with the infinite possibilities of the digital canvas.
+                </p>
+                
+                <div class="flex flex-wrap gap-2 md:gap-3">
+                    <span class="px-4 py-2 bg-white rounded-full text-xs md:text-sm font-bold shadow-sm border border-gray-100 text-navy">🎨 Art Direction</span>
+                    <span class="px-4 py-2 bg-white rounded-full text-xs md:text-sm font-bold shadow-sm border border-gray-100 text-navy">💻 Frontend</span>
+                    <span class="px-4 py-2 bg-white rounded-full text-xs md:text-sm font-bold shadow-sm border border-gray-100 text-navy">✨ Motion</span>
+                    <span class="px-4 py-2 bg-white rounded-full text-xs md:text-sm font-bold shadow-sm border border-gray-100 text-navy">🚀 Strategy</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3 md:gap-4">
+                <div class="glass-card p-5 md:p-6 rounded-3xl flex flex-col items-center justify-center text-center gap-3" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fa-brands fa-html5 text-3xl md:text-4xl text-orange-500"></i>
+                    <span class="font-bold text-navy text-sm md:text-base">HTML & CSS</span>
+                </div>
+                <div class="glass-card p-5 md:p-6 rounded-3xl flex flex-col items-center justify-center text-center gap-3" data-aos="zoom-in" data-aos-delay="150">
+                    <i class="fa-brands fa-js text-3xl md:text-4xl text-yellow-400"></i>
+                    <span class="font-bold text-navy text-sm md:text-base">JavaScript</span>
+                </div>
+                <div class="glass-card p-5 md:p-6 rounded-3xl flex flex-col items-center justify-center text-center gap-3" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fa-brands fa-figma text-3xl md:text-4xl text-purple-600"></i>
+                    <span class="font-bold text-navy text-sm md:text-base">Figma</span>
+                </div>
+                <div class="glass-card p-5 md:p-6 rounded-3xl flex flex-col items-center justify-center text-center gap-3" data-aos="zoom-in" data-aos-delay="250">
+                    <i class="fa-solid fa-wand-magic-sparkles text-3xl md:text-4xl text-pop-pink"></i>
+                    <span class="font-bold text-navy text-sm md:text-base">UI Design</span>
+                </div>
+                <div class="col-span-2 glass-card p-5 md:p-6 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-xs md:text-sm font-bold text-gray-400 uppercase tracking-widest mb-1">Currently Learning</p>
+                    <p class="text-lg md:text-xl font-display text-navy">Three.js & WebGL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 lg:py-24 bg-white relative scroll-mt-20">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                <span class="text-pop-purple font-bold tracking-widest uppercase text-xs md:text-sm">What I Do</span>
+                <h2 class="font-display text-3xl md:text-5xl text-navy">My Services</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <div class="group p-6 md:p-8 rounded-[2rem] bg-cream border border-gray-100 hover:bg-navy hover:text-white transition-all duration-500" data-aos="fade-up">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-pop-pink rounded-2xl flex items-center justify-center text-white text-xl md:text-2xl mb-4 md:mb-6">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-display mb-3 md:mb-4">Brand Identity</h3>
+                    <p class="text-gray-500 text-sm md:text-base group-hover:text-gray-300 leading-relaxed">
+                        Creating memorable logos, color palettes, and brand guidelines that make your business stand out.
+                    </p>
+                </div>
+
+                <div class="group p-6 md:p-8 rounded-[2rem] bg-cream border border-gray-100 hover:bg-navy hover:text-white transition-all duration-500" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-accent-cyan rounded-2xl flex items-center justify-center text-white text-xl md:text-2xl mb-4 md:mb-6">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-display mb-3 md:mb-4">UI/UX Design</h3>
+                    <p class="text-gray-500 text-sm md:text-base group-hover:text-gray-300 leading-relaxed">
+                        Designing intuitive, user-friendly interfaces for web and mobile applications.
+                    </p>
+                </div>
+
+                <div class="group p-6 md:p-8 rounded-[2rem] bg-cream border border-gray-100 hover:bg-navy hover:text-white transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-pop-purple rounded-2xl flex items-center justify-center text-white text-xl md:text-2xl mb-4 md:mb-6">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-display mb-3 md:mb-4">Development</h3>
+                    <p class="text-gray-500 text-sm md:text-base group-hover:text-gray-300 leading-relaxed">
+                        Turning designs into pixel-perfect, responsive websites using modern technologies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="bg-navy-light text-white py-20 lg:py-32 relative scroll-mt-10">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+        
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[40px] md:h-[60px] fill-white" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div data-aos="fade-right">
+                    <span class="text-accent-cyan font-bold tracking-widest uppercase text-xs md:text-sm">Portfolio</span>
+                    <h2 class="font-display text-3xl md:text-5xl mt-2"><span class="text-transparent text-stroke-white">Selected</span> Work</h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-white hover:text-pop-pink transition-colors hover-trigger">View Dribbble <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="group relative rounded-3xl overflow-hidden shadow-2xl cursor-pointer hover-trigger aspect-[4/5] md:aspect-auto" data-aos="fade-up">
+                    <div class="absolute top-4 left-4 z-20">
+                        <span class="bg-black/50 backdrop-blur-md px-3 py-1 text-[10px] md:text-xs font-bold rounded-full uppercase border border-white/20">Branding</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project" class="w-full h-full md:h-[450px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 md:p-8">
+                        <h3 class="text-white text-2xl md:text-3xl font-display mb-1">Neon Brand</h3>
+                        <p class="text-gray-300 text-xs md:text-sm line-clamp-2">Identity overhaul for a cyberpunk venue.</p>
+                    </div>
+                </div>
+
+                <div class="group relative rounded-3xl overflow-hidden shadow-2xl cursor-pointer hover-trigger aspect-[4/5] md:aspect-auto" data-aos="fade-up" data-aos-delay="100">
+                     <div class="absolute top-4 left-4 z-20">
+                        <span class="bg-black/50 backdrop-blur-md px-3 py-1 text-[10px] md:text-xs font-bold rounded-full uppercase border border-white/20">Fintech</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project" class="w-full h-full md:h-[450px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 md:p-8">
+                        <h3 class="text-white text-2xl md:text-3xl font-display mb-1">Nova Bank</h3>
+                        <p class="text-gray-300 text-xs md:text-sm line-clamp-2">Mobile banking interface focused on accessibility.</p>
+                    </div>
+                </div>
+                
+                 <div class="group relative rounded-3xl overflow-hidden shadow-2xl cursor-pointer hover-trigger aspect-[4/5] md:aspect-auto md:hidden lg:block" data-aos="fade-up" data-aos-delay="200">
+                     <div class="absolute top-4 left-4 z-20">
+                        <span class="bg-black/50 backdrop-blur-md px-3 py-1 text-[10px] md:text-xs font-bold rounded-full uppercase border border-white/20">Art</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project" class="w-full h-full md:h-[450px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 md:p-8">
+                        <h3 class="text-white text-2xl md:text-3xl font-display mb-1">Abstract 3D</h3>
+                        <p class="text-gray-300 text-xs md:text-sm line-clamp-2">3D renders exploring light and texture.</p>
+                    </div>
+                </div>
+            </div>
+            
+             <div class="mt-8 text-center md:hidden">
+                <a href="#" class="inline-flex items-center gap-2 text-white hover:text-pop-pink transition-colors">View All Work <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+        
+        <div class="custom-shape-divider-bottom">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[50px] md:h-[150px]" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-cream"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="bg-cream py-20 lg:py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="font-display text-3xl md:text-4xl text-center text-navy mb-12" data-aos="fade-up">Kind Words</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-6 md:p-8 rounded-tr-3xl rounded-bl-3xl border-l-4 border-pop-pink" data-aos="fade-right">
+                    <div class="flex gap-1 text-yellow-400 mb-4 text-xs md:text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6 text-sm md:text-base">"Kelly transformed our vague ideas into a visual masterpiece. The attention to detail was impressive."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client"></div>
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">James Carter</h4>
+                            <p class="text-[10px] md:text-xs text-gray-500">CEO, TechFlow</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 md:p-8 rounded-tl-3xl rounded-br-3xl border-r-4 border-accent-cyan" data-aos="fade-left">
+                     <div class="flex gap-1 text-yellow-400 mb-4 text-xs md:text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 italic mb-6 text-sm md:text-base">"Not just a designer, but a true partner. Kelly improved the UX significantly."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client"></div>
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">Sarah Jenkins</h4>
+                            <p class="text-[10px] md:text-xs text-gray-500">Founder, GreenLife</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-navy text-white pt-20 pb-10 mt-0 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <div data-aos="fade-right">
+                    <p class="text-pop-pink uppercase tracking-[0.2em] font-bold mb-4 animate-pulse text-xs md:text-sm">Available for work</p>
+                    <h2 class="font-display text-4xl md:text-7xl mb-6 leading-tight">Let's Create<br><span class="text-transparent text-stroke-white">Something</span><br>Extraordinary.</h2>
+                    <a href="mailto:hello@kellyriva.com" class="hover-trigger inline-flex items-center gap-3 text-lg md:text-xl font-bold border-b-2 border-pop-pink pb-1 hover:text-pop-pink transition-colors">
+                        hello@kellyriva.com <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                    </a>
+                </div>
+
+                <div class="glass-card bg-white/5 p-6 md:p-8 rounded-3xl border-white/10" data-aos="fade-left">
+                    <form class="space-y-4 md:space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest text-gray-400">Name</label>
+                                <input type="text" class="w-full bg-navy-light border border-white/10 rounded-xl p-3 md:p-4 focus:outline-none focus:border-pop-pink transition-colors text-sm" placeholder="John Doe">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase tracking-widest text-gray-400">Email</label>
+                                <input type="email" class="w-full bg-navy-light border border-white/10 rounded-xl p-3 md:p-4 focus:outline-none focus:border-pop-pink transition-colors text-sm" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase tracking-widest text-gray-400">Message</label>
+                            <textarea class="w-full bg-navy-light border border-white/10 rounded-xl p-3 md:p-4 h-28 md:h-32 focus:outline-none focus:border-pop-pink transition-colors resize-none text-sm" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button class="hover-trigger w-full py-3 md:py-4 bg-gradient-to-r from-pop-pink to-pop-purple rounded-xl font-bold uppercase tracking-widest hover:shadow-[0_0_20px_rgba(236,72,153,0.5)] transition-all transform active:scale-95 text-sm md:text-base">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center text-xs md:text-sm text-gray-500 pb-20 md:pb-0">
+                <p>&copy; 2025 Kelly Riva. Designed with <i class="fa-solid fa-heart text-pop-pink animate-pulse"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    
+    <script>
+        // 1. Initialize Libraries
+        AOS.init({ duration: 800, once: true, offset: 50 });
+        
+        // Tilt - Only on larger screens to save battery on mobile
+        if (window.innerWidth > 768) {
+            VanillaTilt.init(document.querySelectorAll("[data-tilt]"), { max: 10, speed: 400, glare: true, "max-glare": 0.2, scale: 1.02 });
+        }
+
+        // 2. Custom Cursor Logic (Desktop Only)
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        // Only run cursor logic if the elements exist (desktop)
+        if (window.innerWidth > 1024) {
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+                cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: "forwards" });
+            });
+            document.querySelectorAll('.hover-trigger').forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                trigger.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+        }
+
+        // 3. Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scrollProgress").style.width = scrolled + "%";
+        });
+
+        // 4. Typewriter Effect
+        const words = ["Designer", "Developer", "Creator", "Artist"];
+        let i = 0;
+        function typeWriter() {
+            const element = document.getElementById("typewriter");
+            element.style.opacity = 0;
+            setTimeout(() => {
+                element.innerText = words[i];
+                element.style.opacity = 1;
+                i = (i + 1) % words.length;
+            }, 200);
+        }
+        setInterval(typeWriter, 2500);
+
+        // 5. Active State for Bottom Navigation
+        const sections = document.querySelectorAll("section, header, footer");
+        const navLinks = document.querySelectorAll(".mobile-tab");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href").includes(current)) {
+                    a.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
